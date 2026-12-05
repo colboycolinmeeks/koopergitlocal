@@ -24,7 +24,37 @@ The current release is **1.0.0 "First Release"**; see
 Download the archive for your platform from the
 [releases page](https://github.com/colboycolinmeeks/koopergitlocal/releases),
 check it against `SHA256SUMS`, and put `kgl` (`kgl.exe` on Windows) on your
-`PATH`.
+`PATH`. For example, on an Apple Silicon Mac:
+
+```sh
+curl -LO https://github.com/colboycolinmeeks/koopergitlocal/releases/download/v1.0.0/kgl-1.0.0-darwin-arm64.tar.gz
+curl -LO https://github.com/colboycolinmeeks/koopergitlocal/releases/download/v1.0.0/SHA256SUMS
+shasum -a 256 -c SHA256SUMS --ignore-missing   # sha256sum on Linux
+tar -xzf kgl-1.0.0-darwin-arm64.tar.gz
+sudo install -m 0755 kgl-1.0.0-darwin-arm64/kgl /usr/local/bin/kgl
+```
+
+(`darwin-amd64` is for Intel Macs; `linux-amd64` and `linux-arm64` for
+Linux.)
+
+**macOS: "kgl cannot be opened" / "Apple could not verify".** The release
+binaries aren't signed with an Apple developer certificate, so macOS blocks
+them when they were downloaded with a web browser. Check the download against
+`SHA256SUMS` first, then remove the quarantine flag:
+
+```sh
+xattr -d com.apple.quarantine /usr/local/bin/kgl
+```
+
+or run `kgl` once, then choose **System Settings → Privacy & Security →
+Open Anyway**. Files downloaded with `curl` (as above), built from source, or
+installed with `go install` aren't quarantined, so they don't need this.
+
+**Windows: "Windows protected your PC".** SmartScreen may warn about
+`kgl.exe` for the same reason. Check it against `SHA256SUMS`
+(`Get-FileHash kgl.exe` in PowerShell), then choose **More info → Run
+anyway**, or right-click the downloaded `.zip` → **Properties** → tick
+**Unblock** before extracting.
 
 Or, with Go 1.27 or later:
 
