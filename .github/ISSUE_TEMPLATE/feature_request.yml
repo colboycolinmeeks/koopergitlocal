@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an idea for Kooper Git Local
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: Describe the task or problem, not just the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could kgl help?
+      description: Keys, flags or output you have in mind.
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Can you do it today?
+      description: For example with `kgl -json` and a script. What was missing?

@@ -1,0 +1,12 @@
+# Build output (make build / make release / make cover)
+/bin/
+/dist/
+coverage.out
+coverage.html
+# Binaries from a plain `go build`: `go build ./cmd/kgl` at the top level
+# writes ./kgl, and `go build` inside cmd/kgl writes cmd/kgl/kgl. (Not a bare
+# `kgl` pattern: that would also ignore the cmd/kgl source folder.)
+/kgl
+/kgl.exe
+/cmd/kgl/kgl
+/cmd/kgl/kgl.exe
